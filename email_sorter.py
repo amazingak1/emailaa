@@ -13,50 +13,27 @@ To customize: edit CATEGORIES and KEYWORD_RULES below.
 # Edit these to match your preferred label names
 # ─────────────────────────────────────────────
 CATEGORIES = {
-    "📋 Work":         "Work",
-    "💰 Finance":      "Finance",
-    "📰 Newsletter":   "Newsletter",
-    "👥 Social":       "Social",
-    "🛒 Shopping":     "Shopping",
-    "🔔 Alerts":       "Alerts",
-    "🗑️ Promotions":   "Promotions",
-    "📁 Other":        "Other",
+    "💼 Superset":   "Superset",
+    "🎓 CRPC KIET":  "CRPC KIET",
+    "🗑️ Useless":    "Useless",
+    "📁 Other":      "Other",
 }
 
 # ─────────────────────────────────────────────
-# KEYWORD RULES (sender / subject keywords)
+# KEYWORD RULES (sender / subject / snippet keywords)
 # Add your own keywords under each category
 # ─────────────────────────────────────────────
 KEYWORD_RULES = {
-    "Work": [
-        "meeting", "project", "deadline", "report", "task",
-        "jira", "github", "gitlab", "pull request", "review",
-        "office", "team", "hr", "salary", "appraisal",
+    "Superset": [
+        "superset", "joinsuperset",
     ],
-    "Finance": [
-        "invoice", "payment", "bank", "statement", "transaction",
-        "credit card", "debit", "tax", "receipt", "refund",
-        "razorpay", "paytm", "gpay", "upi", "neft", "imps",
+    "CRPC KIET": [
+        "crpc", "placement", "tpo", "corporate relations",
     ],
-    "Newsletter": [
-        "unsubscribe", "newsletter", "weekly digest", "monthly update",
-        "substack", "mailchimp", "campaign", "edition",
-    ],
-    "Social": [
-        "linkedin", "twitter", "instagram", "facebook", "reddit",
-        "connection", "follower", "mentioned you", "tagged you",
-    ],
-    "Shopping": [
-        "order", "shipped", "delivery", "tracking", "amazon",
-        "flipkart", "myntra", "out for delivery", "delivered",
-    ],
-    "Alerts": [
-        "alert", "otp", "verification", "login", "security",
-        "password reset", "2fa", "unauthorized", "suspicious",
-    ],
-    "Promotions": [
-        "offer", "sale", "discount", "deal", "coupon", "off",
-        "limited time", "exclusive", "promo", "buy now",
+    "Useless": [
+        "lost", "found", "missing", "id card", "water bottle", "earbuds",
+        "airpods", "umbrella", "calculator", "keys", "wallet", "charger",
+        "spectacles", "glasses",
     ],
 }
 

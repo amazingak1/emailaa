@@ -38,26 +38,15 @@ TODAY = datetime.now(IST).strftime("%Y-%m-%d")
 # ─── CATEGORIES & KEYWORDS ────────────────────────────────────────────────────
 
 KEYWORD_RULES = {
-    "Work":        ["meeting","project","deadline","report","task","jira","github",
-                    "gitlab","pull request","review","office","team","hr","salary","appraisal"],
-    "Finance":     ["invoice","payment","bank","statement","transaction","credit card",
-                    "debit","tax","receipt","refund","razorpay","paytm","gpay","upi","neft","imps"],
-    "Newsletter":  ["unsubscribe","newsletter","weekly digest","monthly update",
-                    "substack","mailchimp","campaign","edition"],
-    "Social":      ["linkedin","twitter","instagram","facebook","reddit",
-                    "connection","follower","mentioned you","tagged you"],
-    "Shopping":    ["order","shipped","delivery","tracking","amazon","flipkart",
-                    "myntra","out for delivery","delivered"],
-    "Alerts":      ["alert","otp","verification","login","security",
-                    "password reset","2fa","unauthorized","suspicious"],
-    "Promotions":  ["offer","sale","discount","deal","coupon","off",
-                    "limited time","exclusive","promo","buy now"],
+    "Superset":  ["superset", "joinsuperset"],
+    "CRPC KIET": ["crpc", "placement", "tpo", "corporate relations"],
+    "Useless":   ["lost", "found", "missing", "id card", "water bottle", "earbuds",
+                  "airpods", "umbrella", "calculator", "keys", "wallet", "charger",
+                  "spectacles", "glasses"],
 }
 
 CATEGORY_EMOJI = {
-    "Work": "📋", "Finance": "💰", "Newsletter": "📰",
-    "Social": "👥", "Shopping": "🛒", "Alerts": "🔔",
-    "Promotions": "🗑️", "Other": "📁",
+    "Superset": "💼", "CRPC KIET": "🎓", "Useless": "🗑️", "Other": "📁",
 }
 
 # ─── AUTH ─────────────────────────────────────────────────────────────────────
@@ -81,8 +70,8 @@ def get_gmail_service():
 
 # ─── HELPERS ──────────────────────────────────────────────────────────────────
 
-def categorize(subject: str, sender: str) -> str:
-    text = (subject + " " + sender).lower()
+def categorize(subject: str, sender: str, snippet: str = "") -> str:
+    text = (subject + " " + sender + " " + snippet).lower()
     for category, keywords in KEYWORD_RULES.items():
         if any(kw in text for kw in keywords):
             return category
@@ -177,11 +166,9 @@ def main():
         sender  = headers.get("From", "Unknown")
         subject = headers.get("Subject", "(no subject)")
 
-        # Categorize
-        category = categorize(subject, sender)
-
-        # Get snippet
-        snippet = get_snippet(service, msg_id)
+        # Get snippet and categorize
+        snippet  = get_snippet(service, msg_id)
+        category = categorize(subject, sender, snippet)
 
         # Apply Gmail label
         label_name = f"SortedMail/{TODAY}/{category}"
