@@ -2,8 +2,8 @@ name: 📧 Daily Email Sorter
 
 on:
   schedule:
-    # Runs daily at 8:00 AM IST (2:30 UTC) and 2:00 PM IST (8:30 UTC)
-    - cron: '30 2,8 * * *'
+    # Runs daily at ~8:07 AM IST (2:37 UTC) and ~2:07 PM IST (8:37 UTC) (off-peak minute)
+    - cron: '37 2,8 * * *'
   workflow_dispatch:   # lets you click "Run" manually from GitHub too
 
 jobs:
