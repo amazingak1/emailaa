@@ -1,10 +1,12 @@
-name: 📧 Daily Email Sorter
+name: Daily Email Sorter
 
 on:
   schedule:
-    # Runs daily at ~8:07 AM IST (2:37 UTC) and ~2:07 PM IST (8:37 UTC) (off-peak minute)
-    - cron: '37 2,8 * * *'
-  workflow_dispatch:   # lets you click "Run" manually from GitHub too
+    # 8:00 AM IST = 02:30 UTC (offset to :32 to avoid peak queue drops)
+    - cron: '32 2 * * *'
+    # 2:00 PM IST = 08:30 UTC (offset to :32 to avoid peak queue drops)
+    - cron: '32 8 * * *'
+  workflow_dispatch:   # allows manual runs and external cron API triggers
 
 jobs:
   sort-emails:
@@ -25,8 +27,8 @@ jobs:
 
       - name: Run Email Sorter
         env:
-          GMAIL_TOKEN_JSON:    ${{ secrets.GMAIL_TOKEN_JSON }}
+          GMAIL_TOKEN_JSON:       ${{ secrets.GMAIL_TOKEN_JSON }}
           GMAIL_CREDENTIALS_JSON: ${{ secrets.GMAIL_CREDENTIALS_JSON }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID:   ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_BOT_TOKEN:     ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID:       ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python email_sorter_cloud.py

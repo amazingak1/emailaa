@@ -31,8 +31,9 @@ KEYWORD_RULES = {
         "crpc", "placement", "tpo", "corporate relations",
     ],
     "Useless": [
-        "lost", "found", "missing", "id card", "water bottle", "earbuds",
-        "airpods", "umbrella", "calculator", "keys", "wallet", "charger",
+        "lost", "lost and found", "lost & found", "found near",
+        "missing", "id card", "water bottle", "earbuds", "airpods",
+        "umbrella", "calculator", "keys", "wallet", "charger",
         "spectacles", "glasses",
     ],
 }
